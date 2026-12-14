@@ -24,6 +24,7 @@ import { connectToDevTools, reconciler } from "#/reconciler.ts";
 import { renderFrame } from "#/render-frame.ts";
 import { Screen } from "#/screen/screen.ts";
 import { signalExit } from "#/signal-exit.ts";
+import type { InputStream } from "#/stream-types.ts";
 import { type OutputStream } from "#/stream.ts";
 import { createInlinePresenter } from "#/terminal/inline-presenter.ts";
 import { createRenderScheduler } from "#/terminal/render-scheduler.ts";
@@ -193,7 +194,7 @@ export type RenderMetrics = {
 
 export type Options = {
   stdout: OutputStream;
-  stdin: NodeJS.ReadableStream;
+  stdin: InputStream;
   stderr: OutputStream;
   debug: boolean;
   exitOnCtrlC: boolean;

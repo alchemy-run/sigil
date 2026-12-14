@@ -20,6 +20,7 @@ import {
   type TerminalQueryResult,
 } from "#/capabilities/query.ts";
 import { signalExit } from "#/signal-exit.ts";
+import type { InputStream } from "#/stream-types.ts";
 import { type OutputStream } from "#/stream.ts";
 
 type QueryRunner = (options?: { refresh?: boolean }) => Promise<TerminalQueryResult | undefined>;
@@ -75,7 +76,7 @@ const reportModes: Array<[mode: number, supported: (result: TerminalQueryResult)
   [2048, (result) => result.inBandResize],
 ];
 
-type StoreStdin = NodeJS.ReadableStream & {
+type StoreStdin = InputStream & {
   isTTY?: boolean;
   isRaw?: boolean;
   setRawMode?: (mode: boolean) => void;

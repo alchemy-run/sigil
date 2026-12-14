@@ -11,6 +11,7 @@ export default defineConfig({
       color: "src/color/index.ts",
       screen: "src/screen/index.ts",
       terminal: "src/terminal/index.ts",
+      stream: "src/stream-types.ts",
       react: "src/react.ts",
       "jsx-runtime": "src/jsx-runtime.ts",
       "jsx-dev-runtime": "src/jsx-dev-runtime.ts",

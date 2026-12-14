@@ -100,3 +100,41 @@ test.each([
   expect(result.status, result.stderr).toBe(0);
   expect(result.stdout.trim()).toBe("Planning stack");
 });
+
+// https://github.com/alchemy-run/alchemy/issues/4363
+// A browser project that type-checks declarations reaching Sigil's stream
+// types must not need `@types/node`.
+test("published stream types type-check without Node types", () => {
+  fs.writeFileSync(
+    path.join(consumerDir, "browser.ts"),
+    [
+      'import type { InputStream, OutputStream } from "@alchemy.run/sigil/stream";',
+      "export const write = (stream: OutputStream) => stream.write('hello');",
+      "export const raw = (stream: InputStream) => stream.setRawMode?.(true);",
+      "export const timer: number = setTimeout(() => {}, 0);",
+    ].join("\n"),
+  );
+  fs.writeFileSync(
+    path.join(consumerDir, "tsconfig.browser.json"),
+    JSON.stringify({
+      compilerOptions: {
+        target: "ES2022",
+        lib: ["ES2022", "DOM", "DOM.Iterable"],
+        module: "ESNext",
+        moduleResolution: "Bundler",
+        types: [],
+        strict: true,
+        skipLibCheck: false,
+        noEmit: true,
+      },
+      files: ["browser.ts"],
+    }),
+  );
+  const result = spawnSync(
+    process.execPath,
+    [path.join(rootDir, "node_modules/typescript/bin/tsc"), "-p", "tsconfig.browser.json"],
+    { cwd: consumerDir, encoding: "utf8", timeout: 60_000 },
+  );
+  expect(result.error).toBeUndefined();
+  expect(result.status, result.stdout + result.stderr).toBe(0);
+});

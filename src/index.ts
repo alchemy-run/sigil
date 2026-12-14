@@ -1,5 +1,6 @@
 export type { RenderOptions, Instance } from "#/render.ts";
 export type { CapturedOutputSource } from "#/ink.tsx";
+export type { InputStream, OutputStream, StreamEvents, StreamListener } from "#/stream-types.ts";
 export { render } from "#/render.ts";
 export type { RenderToStringOptions } from "#/render-to-string.ts";
 export { renderToString } from "#/render-to-string.ts";

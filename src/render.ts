@@ -7,6 +7,7 @@ import { createInk, type Ink, type Options as InkOptions, type RenderMetrics } f
 import { instances } from "#/instances.ts";
 import { type KittyKeyboardOptions } from "#/kitty-keyboard.ts";
 import { type ColorProfile } from "#/screen/color-profile.ts";
+import type { InputStream, OutputStream } from "#/stream-types.ts";
 import { type ProgramStatusMode } from "#/terminal/session.ts";
 
 export type RenderOptions = {
@@ -15,20 +16,20 @@ export type RenderOptions = {
 
 	@default process.stdout
 	*/
-  stdout?: NodeJS.WritableStream;
+  stdout?: OutputStream;
 
   /**
 	Input stream where app will listen for input.
 
 	@default process.stdin
 	*/
-  stdin?: NodeJS.ReadableStream;
+  stdin?: InputStream;
 
   /**
 	Error stream.
 	@default process.stderr
 	*/
-  stderr?: NodeJS.WritableStream;
+  stderr?: OutputStream;
 
   /**
 	If true, each update will be rendered as separate output, without replacing the previous one.
@@ -302,7 +303,7 @@ const getOptions = (stdout: Writable | RenderOptions | undefined = {}): RenderOp
   return stdout;
 };
 
-const getInstance = (stdout: NodeJS.WritableStream, createInstance: () => Ink): Ink => {
+const getInstance = (stdout: OutputStream, createInstance: () => Ink): Ink => {
   const instance = instances.get(stdout);
 
   if (instance === undefined) {

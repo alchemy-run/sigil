@@ -10,6 +10,7 @@ import {
   hideCursorEscape,
   type CursorPosition,
 } from "#/cursor-position.ts";
+import type { OutputStream } from "#/stream-types.ts";
 
 export type InlinePresenter = {
   clear: () => void;
@@ -24,7 +25,7 @@ export type InlinePresenter = {
 
 /** Full-rewrite fallback and cursor state for the structured inline renderer. */
 export function createInlinePresenter(
-  stream: NodeJS.WritableStream,
+  stream: OutputStream,
   options: { readonly showCursor?: boolean } = {},
 ): InlinePresenter {
   let previousLineCount = 0;

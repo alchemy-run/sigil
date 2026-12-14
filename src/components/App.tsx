@@ -30,6 +30,7 @@ import { StdinContext } from "#/components/StdinContext.ts";
 import { StdoutContext } from "#/components/StdoutContext.ts";
 import { type CursorPosition } from "#/cursor-position.ts";
 import { parseKeypress } from "#/parse-keypress.ts";
+import type { InputStream } from "#/stream-types.ts";
 import { getRawModeStream, type OutputStream } from "#/stream.ts";
 import type { TerminalInput } from "#/terminal/input.ts";
 
@@ -42,7 +43,7 @@ type AnimationSubscriber = {
 
 type Props = {
   readonly children: ReactNode;
-  readonly stdin: NodeJS.ReadableStream;
+  readonly stdin: InputStream;
   readonly stdout: OutputStream;
   readonly stderr: OutputStream;
   readonly writeToStdout: (data: string) => void;

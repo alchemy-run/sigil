@@ -4,6 +4,8 @@
 import { Console } from "node:console";
 import { PassThrough } from "node:stream";
 
+import type { OutputStream } from "#/stream-types.ts";
+
 const consoleMethods = [
   "assert",
   "count",
@@ -64,10 +66,7 @@ export const patchConsole = (callback: Callback): Restore => {
 // Intercept direct `write` calls on a stream. The write is swallowed and the
 // decoded chunk is handed to `onData`; write callbacks still fire so callers
 // awaiting flushes don't hang.
-export const patchStreamWrite = (
-  stream: NodeJS.WritableStream,
-  onData: (data: string) => void,
-): Restore => {
+export const patchStreamWrite = (stream: OutputStream, onData: (data: string) => void): Restore => {
   // Keep the unbound reference: restore below must reassign the exact
   // original function object, not a bound copy.
   // oxlint-disable-next-line typescript/unbound-method
