@@ -1,4 +1,5 @@
 import type { InputStream } from "#/stream-types.ts";
+
 // Every modern CI provider sets CI=1 (or CI=true), so any non-empty value
 export const isInCi = Boolean(process.env.CI);
 

@@ -184,3 +184,35 @@ test("useInput - a bare ESC[ times out instead of swallowing the next key", asyn
   emitReadable(stdin, "a");
   expect(inputs).toEqual(["[", "a"]);
 });
+
+// A custom InputStream may ignore setEncoding and return bytes from read().
+test("useInput - decodes byte chunks, including a character split across reads", async () => {
+  const stdin = createStdin();
+  const inputs: string[] = [];
+  function Example() {
+    useInput((input) => {
+      inputs.push(input);
+    });
+    return null;
+  }
+
+  let instance!: ReturnType<typeof render>;
+  await act(async () => {
+    instance = render(<Example />, { stdin, stdout: createStdout(), patchConsole: false });
+  });
+  onTestFinished(() => {
+    instance.unmount();
+  });
+
+  const bytes = new TextEncoder().encode("é");
+  for (const chunk of [bytes.subarray(0, 1), bytes.subarray(1)]) {
+    // oxlint-disable-next-line no-await-in-loop
+    await act(async () => {
+      stdin.read.mockReturnValueOnce(chunk).mockReturnValueOnce(null);
+      stdin.emit("readable");
+      stdin.read.mockReset();
+    });
+  }
+
+  expect(inputs).toEqual(["é"]);
+});

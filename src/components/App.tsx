@@ -321,12 +321,17 @@ export function App({
     [clearPendingInputFlush, emitInput, terminalInput],
   );
 
+  // A custom InputStream may ignore setEncoding and hand back bytes; decode in
+  // streaming mode so a character split across chunks stays intact.
+  const decoderRef = useRef(new TextDecoder());
+
   const handleReadable = useCallback((): void => {
     clearPendingInputFlush();
-    let chunk;
-    // eslint-disable-next-line @typescript-eslint/no-restricted-types
-    while ((chunk = stdin.read() as string | null) !== null) {
-      const inputEvents = terminalInput.push(chunk);
+    let chunk: string | Uint8Array | null;
+    while ((chunk = stdin.read()) !== null) {
+      const text =
+        typeof chunk === "string" ? chunk : decoderRef.current.decode(chunk, { stream: true });
+      const inputEvents = terminalInput.push(text);
       for (const event of inputEvents) {
         if (typeof event === "string") {
           emitInput(event);
