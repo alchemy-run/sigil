@@ -25,6 +25,7 @@ import {
   type RgbColor,
   type TerminalAppearance,
 } from "#/capabilities/detect.ts";
+import type { InputStream } from "#/stream-types.ts";
 
 /**
 The DEC private modes queried via DECRQM, by name.
@@ -328,7 +329,7 @@ responses can't collide with key handling. Call this directly only outside of
 Ink, before any other stdin consumer is attached.
 */
 export const queryTerminal = async (
-  stdin: NodeJS.ReadableStream,
+  stdin: InputStream,
   stdout: { write: (data: string) => unknown },
   { timeout = 500, palette = true, scope = "full" }: TerminalQueryOptions = {},
 ): Promise<TerminalQueryResult> =>
@@ -569,7 +570,7 @@ Starts (or joins) the terminal query for a stdout stream. The result is
 cached per stream — the terminal is only ever asked once.
 */
 export const ensureTerminalQuery = (
-  stdin: NodeJS.ReadableStream,
+  stdin: InputStream,
   stdout: { write: (data: string) => unknown },
   options?: TerminalQueryOptions,
 ): Promise<TerminalQueryResult> => {
@@ -622,7 +623,7 @@ identity) are kept from the original query. Falls back to a full query when
 none has completed yet; concurrent refreshes share one round-trip.
 */
 export const refreshTerminalQuery = (
-  stdin: NodeJS.ReadableStream,
+  stdin: InputStream,
   stdout: { write: (data: string) => unknown },
   options?: TerminalQueryOptions,
 ): Promise<TerminalQueryResult> => {

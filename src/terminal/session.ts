@@ -19,6 +19,7 @@ import type { CursorPosition } from "#/cursor-position.ts";
 import type { ColorProfile } from "#/screen/color-profile.ts";
 import type { Screen } from "#/screen/screen.ts";
 import { serializeScreen } from "#/screen/serialize.ts";
+import type { InputStream } from "#/stream-types.ts";
 import type { OutputStream } from "#/stream.ts";
 import { copyToClipboard } from "#/terminal/clipboard.ts";
 import { TerminalInput } from "#/terminal/input.ts";
@@ -28,7 +29,7 @@ import { ScreenPresenter } from "#/terminal/screen-presenter.ts";
 export type ProgramStatusMode = "auto" | "enabled" | "disabled";
 
 export type TerminalSessionOptions = {
-  readonly stdin: NodeJS.ReadableStream;
+  readonly stdin: InputStream;
   readonly stdout: OutputStream;
   readonly stderr: OutputStream;
   readonly colorPolicy?: ColorPolicy;
@@ -63,7 +64,7 @@ const isSettled = (state: ProgramStatusState): boolean => state === "done" || st
 
 /** Instance-scoped terminal state and lifecycle ownership. */
 export class TerminalSession {
-  readonly stdin: NodeJS.ReadableStream;
+  readonly stdin: InputStream;
   readonly stdout: OutputStream;
   readonly stderr: OutputStream;
   readonly capabilities: CapabilitiesStore;

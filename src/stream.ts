@@ -1,25 +1,20 @@
 import { isTty } from "#/env.ts";
+import type { InputStream } from "#/stream-types.ts";
 
-export type OutputStream = NodeJS.WritableStream & {
-  isTTY?: boolean;
-  columns?: number;
-  rows?: number;
-  destroyed?: boolean;
-  writableEnded?: boolean;
-};
+export type { InputStream, OutputStream } from "#/stream-types.ts";
 
-type RawModeStream = NodeJS.ReadableStream & {
+type RawModeStream = InputStream & {
   isTTY: true;
   setRawMode: (mode: boolean) => void;
   ref?: () => void;
   unref?: () => void;
 };
 
-const isRawModeStream = (stdin: NodeJS.ReadableStream): stdin is RawModeStream => {
+const isRawModeStream = (stdin: InputStream): stdin is RawModeStream => {
   return isTty(stdin) && "setRawMode" in stdin && typeof stdin.setRawMode === "function";
 };
 
-export const getRawModeStream = (stdin: NodeJS.ReadableStream): RawModeStream | undefined => {
+export const getRawModeStream = (stdin: InputStream): RawModeStream | undefined => {
   if (!isRawModeStream(stdin)) {
     return;
   }

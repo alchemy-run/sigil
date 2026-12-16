@@ -18,6 +18,7 @@ import {
   serializeLine,
   serializeScreen,
 } from "#/screen/serialize.ts";
+import type { OutputStream } from "#/stream-types.ts";
 
 type Write = (data: string) => boolean;
 
@@ -30,9 +31,9 @@ export class ScreenPresenter {
   #fullscreen = false;
   #hidden = false;
   readonly #write: Write;
-  readonly #stream: NodeJS.WritableStream;
+  readonly #stream: OutputStream;
 
-  constructor(write: Write, stream: NodeJS.WritableStream) {
+  constructor(write: Write, stream: OutputStream) {
     this.#write = write;
     this.#stream = stream;
   }

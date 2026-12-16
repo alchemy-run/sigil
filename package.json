@@ -81,6 +81,12 @@
       "types": "./dist/terminal.d.ts",
       "default": "./dist/terminal.js"
     },
+    "./stream": {
+      "source": "./src/stream-types.ts",
+      "import": "./dist/stream.js",
+      "types": "./dist/stream.d.ts",
+      "default": "./dist/stream.js"
+    },
     "./react": {
       "source": "./src/react.ts",
       "import": "./dist/react.js",

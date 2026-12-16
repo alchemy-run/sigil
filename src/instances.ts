@@ -5,5 +5,6 @@
 // but instance.js should delete itself from the map on unmount
 
 import type { Ink } from "#/ink.tsx";
+import type { OutputStream } from "#/stream-types.ts";
 
-export const instances = new WeakMap<NodeJS.WritableStream, Ink>();
+export const instances = new WeakMap<OutputStream, Ink>();

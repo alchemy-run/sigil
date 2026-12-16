@@ -30,6 +30,7 @@ import { StdinContext } from "#/components/StdinContext.ts";
 import { StdoutContext } from "#/components/StdoutContext.ts";
 import { type CursorPosition } from "#/cursor-position.ts";
 import { parseKeypress } from "#/parse-keypress.ts";
+import type { InputStream } from "#/stream-types.ts";
 import { getRawModeStream, type OutputStream } from "#/stream.ts";
 import type { TerminalInput } from "#/terminal/input.ts";
 
@@ -42,7 +43,7 @@ type AnimationSubscriber = {
 
 type Props = {
   readonly children: ReactNode;
-  readonly stdin: NodeJS.ReadableStream;
+  readonly stdin: InputStream;
   readonly stdout: OutputStream;
   readonly stderr: OutputStream;
   readonly writeToStdout: (data: string) => void;
@@ -320,12 +321,17 @@ export function App({
     [clearPendingInputFlush, emitInput, terminalInput],
   );
 
+  // A custom InputStream may ignore setEncoding and hand back bytes; decode in
+  // streaming mode so a character split across chunks stays intact.
+  const decoderRef = useRef(new TextDecoder());
+
   const handleReadable = useCallback((): void => {
     clearPendingInputFlush();
-    let chunk;
-    // eslint-disable-next-line @typescript-eslint/no-restricted-types
-    while ((chunk = stdin.read() as string | null) !== null) {
-      const inputEvents = terminalInput.push(chunk);
+    let chunk: string | Uint8Array | null;
+    while ((chunk = stdin.read()) !== null) {
+      const text =
+        typeof chunk === "string" ? chunk : decoderRef.current.decode(chunk, { stream: true });
+      const inputEvents = terminalInput.push(text);
       for (const event of inputEvents) {
         if (typeof event === "string") {
           emitInput(event);
