@@ -197,9 +197,9 @@ importers:
       scheduler:
         specifier: ^0.28.0
         version: 0.28.0
-      typescript:
-        specifier: ^7.0.2
-        version: 7.0.2
+      tsrs:
+        specifier: 7.1.0-rc.5
+        version: 7.1.0-rc.5
       vite:
         specifier: npm:@voidzero-dev/vite-plus-core@latest
         version: '@voidzero-dev/vite-plus-core@8.4.4000(@types/node@26.6.6)(esbuild@0.28.2)(tsx@4.23.13)(typescript@7.0.2)'
@@ -2317,6 +2317,7 @@ snapshots:
       '@typescript/typescript-sunos-x64': 7.0.2
       '@typescript/typescript-win32-arm64': 7.0.2
       '@typescript/typescript-win32-x64': 7.0.2
+    optional: true
 
   undici-types@8.9.0: {}
 

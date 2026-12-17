@@ -118,7 +118,7 @@
     "lint": "vp lint",
     "format": "vp fmt .",
     "check": "vp check",
-    "typecheck": "tsc --noEmit && tsc --noEmit -p test/contracts/tsconfig.json && tsc --noEmit -p integration/tsconfig.json && tsc --noEmit -p integration/test/tsconfig.json",
+    "typecheck": "tsrs --noEmit && tsrs --noEmit -p test/contracts/tsconfig.json && tsrs --noEmit -p integration/tsconfig.json && tsrs --noEmit -p integration/test/tsconfig.json",
     "inspect": "vpx react-devtools",
     "build:reference": "vpx scripts/build-reference.ts",
     "bench:terminal": "vpx benchmark/terminal-core.tsx --check",
@@ -136,7 +136,7 @@
     "react-devtools-core": "^8.0.0",
     "react-reconciler": "^0.34.0",
     "scheduler": "^0.28.0",
-    "typescript": "^7.0.2",
+    "tsrs": "7.1.0-rc.5",
     "vite": "npm:@voidzero-dev/vite-plus-core@^8.4.4000",
     "vite-plus": "^1.11.0",
     "vitest": "5.1.2"

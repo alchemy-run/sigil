@@ -4,7 +4,7 @@
 /* eslint-disable typescript/await-thenable -- the custom matchers return
    Promises (vitest Matchers augmentation in src/matchers.ts); the
    lint's await-thenable analysis misresolves the augmented types even though
-   tsc accepts them. */
+   tsrs accepts them. */
 import path from "node:path";
 
 import { expect, describe, test } from "vite-plus/test";

@@ -5,7 +5,7 @@
 // patches after it carry fixes src/yoga makes on top of upstream Yoga.
 
 import { spawnSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const javascriptDirectory = fileURLToPath(new URL("../.vendor/yoga/javascript/", import.meta.url));
@@ -20,6 +20,12 @@ const generatedReferenceDirectory = fileURLToPath(
 const just = fileURLToPath(
   new URL("../.vendor/yoga/javascript/node_modules/just-task/bin/just.js", import.meta.url),
 );
+const tsc = fileURLToPath(
+  new URL("../.vendor/yoga/javascript/node_modules/typescript/lib/tsc.js", import.meta.url),
+);
+const yogaTypeScript: string = JSON.parse(
+  readFileSync(fileURLToPath(new URL("../.vendor/yoga/package.json", import.meta.url)), "utf8"),
+).devDependencies.typescript;
 
 function run(command: string, args: readonly string[], cwd: string = javascriptDirectory): void {
   const result = spawnSync(command, args, {
@@ -64,10 +70,19 @@ function reversePatches(): void {
   }
 }
 
-if (!existsSync(just)) {
+if (!existsSync(just) || !existsSync(tsc)) {
   // Yoga's repository uses a Yarn v1 workspace. Installing just this package
   // avoids modern package managers migrating its pinned repository lockfile.
-  run("npm", ["install", "--workspaces=false", "--ignore-scripts", "--no-package-lock"]);
+  // Its build runs tsc, which the workspace hoists from Yoga's root, so add
+  // Yoga's pinned TypeScript here without saving it to the submodule.
+  run("npm", [
+    "install",
+    "--workspaces=false",
+    "--ignore-scripts",
+    "--no-package-lock",
+    "--no-save",
+    `typescript@${yogaTypeScript}`,
+  ]);
 }
 
 console.log("Applying patches/ to the Yoga submodule");

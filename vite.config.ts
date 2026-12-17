@@ -19,7 +19,7 @@ export default defineConfig({
     format: "esm",
     define: { "process.env.NODE_ENV": '"production"' },
     outExtensions: () => ({ js: ".js", dts: ".d.ts" }),
-    dts: true,
+    dts: { generator: "tsrs" },
     nodeProtocol: true,
   },
   test: {
