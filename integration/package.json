@@ -19,9 +19,9 @@
     "@xterm/headless": "^6.0.0",
     "@xterm/xterm": "^6.0.0",
     "react": "^19.3.1",
-    "vite": "npm:@voidzero-dev/vite-plus-core@^1.4.0",
-    "vite-plus": "^1.4.0",
-    "vitest": "5.0.5",
+    "vite": "npm:@voidzero-dev/vite-plus-core@^8.4.4000",
+    "vite-plus": "^1.11.0",
+    "vitest": "5.1.2",
     "zigpty": "^0.2.1"
   }
 }

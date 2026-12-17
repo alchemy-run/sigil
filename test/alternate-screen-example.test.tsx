@@ -85,7 +85,7 @@ test("snake ends with a win when it fills the board", async () => {
     return;
   }
 
-  expect(result.exitCode).toBe(0);
+  expect(result.exitCode, stderr).toBe(0);
 
   const nextState = JSON.parse(stdout);
 

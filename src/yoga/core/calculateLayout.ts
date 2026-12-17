@@ -2492,12 +2492,10 @@ function calculateLayoutImpl(
                     child.style.computeMarginForAxis(crossAxis, availableInnerWidth)
                   : leadPerLine + lineHeight;
 
-                if (
-                  !(
-                    inexactEquals(childWidth, child.layout.measuredDimension(Dimension.Width)) &&
-                    inexactEquals(childHeight, child.layout.measuredDimension(Dimension.Height))
-                  )
-                ) {
+                if (!(
+                  inexactEquals(childWidth, child.layout.measuredDimension(Dimension.Width)) &&
+                  inexactEquals(childHeight, child.layout.measuredDimension(Dimension.Height))
+                )) {
                   calculateLayoutInternal(
                     child,
                     childWidth,

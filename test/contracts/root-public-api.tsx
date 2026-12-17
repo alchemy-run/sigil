@@ -248,8 +248,7 @@ export const compileInkCompatibleUsage = (children: ReactNode): Instance => {
     </Box>
   );
 
-  const output: string = renderToString(tree, { columns: 80 });
-  void output;
+  void (renderToString(tree, { columns: 80 }) satisfies string);
 
   return render(tree, options);
 };
