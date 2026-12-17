@@ -132,7 +132,7 @@ test("published stream types type-check without Node types", () => {
   );
   const result = spawnSync(
     process.execPath,
-    [path.join(rootDir, "node_modules/typescript/bin/tsc"), "-p", "tsconfig.browser.json"],
+    [path.join(rootDir, "node_modules/tsrs/bin/tsrs"), "-p", "tsconfig.browser.json"],
     { cwd: consumerDir, encoding: "utf8", timeout: 60_000 },
   );
   expect(result.error).toBeUndefined();
