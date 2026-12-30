@@ -127,18 +127,18 @@
     "fuzz:loop": "vpr build:reference && vpx test/yoga/fuzz/loop.ts"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
-    "@types/react": "^19.3.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
     "@types/react-reconciler": "^0.34.1",
     "@types/scheduler": "^0.28.0",
     "@vitest/ui": "^5.1.2",
     "react": "^19.3.1",
-    "react-devtools-core": "^8.0.0",
+    "react-devtools-core": "^8.0.1",
     "react-reconciler": "^0.34.0",
     "scheduler": "^0.28.0",
-    "tsrs": "7.1.0-rc.5",
-    "vite": "npm:@voidzero-dev/vite-plus-core@^8.4.4000",
-    "vite-plus": "^1.11.0",
+    "tsrs": "7.1.0",
+    "vite": "npm:@voidzero-dev/vite-plus-core@^8.4.5000",
+    "vite-plus": "^1.12.0",
     "vitest": "5.1.2"
   },
   "peerDependencies": {
@@ -156,5 +156,5 @@
   "engines": {
     "node": ">=22"
   },
-  "packageManager": "pnpm@12.4.2"
+  "packageManager": "pnpm@12.31.0"
 }
